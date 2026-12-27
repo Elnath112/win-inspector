@@ -1,0 +1,76 @@
+@property --thumb-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 5px;
+}
+@property --thumb-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 5px;
+}
+@property --thumb-color-x {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #505050;
+}
+@property --thumb-color-y {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #505050;
+}
+:where(
+  html,
+  .tree-card,
+  .tree-scroll,
+  .target-list,
+  .detail-body,
+  .path-box,
+  [role="tooltip"],
+  dialog
+) {
+  --thumb-x: 5px;
+  --thumb-y: 5px;
+  --thumb-color-x: var(--scroll-thumb);
+  --thumb-color-y: var(--scroll-thumb);
+  --thumb-delay: 500ms;
+  --thumb-motion: 180ms var(--thumb-delay) ease-in-out;
+  --scroll-transitions:
+    --thumb-x var(--thumb-motion), --thumb-y var(--thumb-motion),
+    --thumb-color-x var(--thumb-motion), --thumb-color-y var(--thumb-motion);
+  transition: var(--scroll-transitions);
+}
+[data-scroll-hover] {
+  --thumb-delay: 0ms;
+}
+[data-scroll-hover="x"] {
+  --thumb-x: 11px;
+  --thumb-color-x: var(--scroll-thumb-hover);
+}
+[data-scroll-hover="y"] {
+  --thumb-y: 11px;
+  --thumb-color-y: var(--scroll-thumb-hover);
+}
+/* Keep the hit area fixed so hovering never shifts the content. */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: linear-gradient(currentColor 0 100%) right bottom no-repeat;
+}
+::-webkit-scrollbar-thumb:horizontal {
+  color: var(--thumb-color-x);
+  background-size: 100% var(--thumb-x);
+}
+::-webkit-scrollbar-thumb:vertical {
+  color: var(--thumb-color-y);
+  background-size: var(--thumb-y) 100%;
+}
+::-webkit-scrollbar-thumb:active {
+  color: var(--highlight);
+  background-size: 100% 100%;
+}

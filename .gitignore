@@ -1,0 +1,57 @@
+# Local tools and private material
+.codex/
+/.agents/
+/AGENTS.md
+/private/
+.vscode/
+*.code-workspace
+.idea/
+.vs/
+*.user
+*.suo
+/frontend/.prettierignore
+/frontend/tests/
+
+# Dependencies and caches
+node_modules/
+.vite/
+.cache/
+.prettier-cache
+
+# Build outputs
+dist/
+dist-electron/
+out/
+target/
+release/
+*.tsbuildinfo
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local capture data and diagnostics
+/screenshots/
+/snapshots/
+/dumps/
+**/tests/local/
+*.local.test.mjs
+*.local.json
+*.etl
+*.evtx
+*.heapsnapshot
+*.cpuprofile
+
+# Diagnostics and temporary files
+*.log
+*.dmp
+*.mdmp
+*.stackdump
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

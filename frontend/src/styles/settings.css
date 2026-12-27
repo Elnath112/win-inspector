@@ -1,0 +1,218 @@
+.settings-anchor {
+  position: relative;
+}
+.language-options {
+  position: absolute;
+}
+.settings-panel,
+.copy-options,
+.language-options,
+.collector::picker(select) {
+  padding: 4px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: var(--shadow);
+  app-region: no-drag;
+}
+.settings-panel {
+  /* Reserve the space under the caption buttons for the language list. */
+  --submenu-width: 122px;
+  position: fixed;
+  top: calc(var(--title-height) + 4px);
+  right: max(
+    calc(var(--submenu-width) + 12px),
+    calc(100vw - env(titlebar-area-width, calc(100vw - 144px)))
+  );
+  width: min(280px, calc(100vw - var(--submenu-width) - 20px));
+}
+.shortcut-toggle .icon {
+  margin-left: auto;
+  transform: rotate(90deg);
+  transition: transform 160ms ease-in-out;
+}
+.shortcut-toggle[aria-expanded="true"] .icon {
+  transform: rotate(-90deg);
+}
+.shortcut-drawer,
+.shortcut-status {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 180ms ease-out,
+    opacity 180ms ease-out;
+}
+.shortcut-drawer[inert],
+.shortcut-status[aria-hidden="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-duration: 140ms;
+}
+.shortcut-status {
+  margin-bottom: calc(-1 * var(--space-1));
+}
+.shortcut-status span {
+  padding-bottom: var(--space-1);
+}
+.shortcut-status span,
+.shortcut-row button span {
+  display: block;
+  animation: shortcut-label 140ms ease-out;
+}
+@keyframes shortcut-label {
+  from {
+    opacity: 0;
+    translate: 0 -2px;
+  }
+}
+.shortcut-drawer > div,
+.shortcut-status > div {
+  min-height: 0;
+  overflow: clip;
+}
+.shortcut-settings {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+}
+.shortcut-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  align-items: center;
+  gap: var(--space-1);
+}
+.shortcut-row button {
+  min-width: 0;
+  height: var(--control-height);
+  color: var(--color-text);
+  background: var(--color-input);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  cursor: pointer;
+}
+.shortcut-row button:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+:root:not([data-pointer]) .shortcut-row button:focus-visible,
+.shortcut-row button[aria-pressed="true"],
+.shortcut-row button[aria-invalid="true"] {
+  border-color: var(--highlight);
+}
+.shortcut-settings .text-button {
+  justify-self: end;
+}
+.shortcut-status,
+.shortcut-toggle span {
+  color: var(--highlight);
+}
+.settings-version {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+.language-options {
+  left: calc(100% + 4px);
+  top: -1px;
+  width: var(--submenu-width);
+}
+.settings-item,
+.collector option,
+.collector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+}
+.settings-item:hover,
+.settings-item[aria-expanded="true"],
+.collector option:enabled:is(:hover, :focus) {
+  background: var(--color-hover);
+}
+.settings-item[aria-expanded] span[lang] {
+  margin-left: auto;
+  color: var(--color-muted);
+}
+.language-options .icon,
+.collector option .icon {
+  margin-left: auto;
+  color: var(--highlight);
+}
+.collector,
+.collector::picker(select) {
+  appearance: base-select;
+  color: var(--color-text);
+  font: inherit;
+}
+.collector {
+  width: 60px;
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+  transition: color 0.15s;
+  gap: 4px;
+  flex-shrink: 0;
+  height: var(--control-height);
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.collector::picker(select) {
+  margin-block: 4px;
+}
+.collector::picker-icon {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin: 0 2px 0 auto;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(1px) rotate(225deg);
+}
+.collector:open::picker-icon {
+  transform: translateY(-1px) rotate(45deg);
+}
+.collector option:enabled {
+  cursor: pointer;
+}
+.collector option:disabled {
+  color: var(--color-dim);
+}
+.collector option::checkmark {
+  display: none;
+}
+.theme-switch {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  width: 28px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--switch-off);
+  transition: background-color 160ms ease-in-out;
+}
+.theme-switch::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  transition:
+    translate 160ms ease-in-out,
+    background-color 160ms ease-in-out;
+}
+[aria-checked="true"] .theme-switch {
+  background: var(--highlight);
+}
+[aria-checked="true"] .theme-switch::after {
+  translate: 100% 0;
+}

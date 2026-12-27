@@ -1,0 +1,75 @@
+.source-bar {
+  flex: none;
+  margin-top: auto;
+  border-top: var(--panel-divider);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--panel-header);
+  padding: 0 var(--panel-padding);
+}
+.source-bar label:has(:disabled) {
+  cursor: default;
+}
+.target-library {
+  display: flex;
+  flex-direction: column;
+}
+.target-library .target-list {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+}
+.target-library .target-list > button[aria-current="true"] {
+  box-shadow: inset 2px 0 var(--highlight);
+}
+.source-bar label {
+  height: var(--control-height);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.target-list {
+  margin: 0 var(--panel-padding) var(--space-2);
+}
+.target-list > button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 4px 6px 10px;
+  text-align: left;
+}
+.target-list > button + button {
+  margin-top: var(--section-gap);
+}
+.target-list > button:hover {
+  background: var(--color-hover);
+}
+.target-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.target-name strong {
+  font-size: var(--text-heading);
+  line-height: 20px;
+}
+.target-name code {
+  color: var(--color-muted);
+  font-size: var(--text-caption);
+  line-height: 16px;
+}
+.target-name strong,
+.target-name code {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.source-bar input {
+  margin: 0;
+  accent-color: var(--highlight);
+}

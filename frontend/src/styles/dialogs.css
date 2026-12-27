@@ -1,0 +1,59 @@
+.dialog {
+  user-select: none;
+  width: min(580px, calc(100vw - 30px));
+  padding: 0;
+  max-height: 90dvh;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+/* The native caption buttons switch dimming immediately. */
+.dialog[open]::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(4px);
+}
+.dialog:not([open])::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+.dialog-content {
+  padding: var(--space-4);
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+.guide-shortcuts {
+  display: grid;
+  margin-top: var(--space-4);
+  gap: var(--space-2);
+  line-height: var(--leading);
+  word-break: keep-all;
+}
+.guide-shortcuts h3 {
+  font-size: var(--text-heading);
+}
+.guide-shortcuts p {
+  color: var(--color-muted);
+}
+.guide-shortcuts strong {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.guide-shortcuts kbd {
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font: inherit;
+}

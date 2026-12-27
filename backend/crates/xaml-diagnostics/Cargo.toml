@@ -1,0 +1,28 @@
+[package]
+name = "xaml-diagnostics"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "win_inspector_xaml_stream"
+crate-type = ["cdylib"]
+
+[dependencies]
+xaml-bridge.workspace = true
+windows-core.workspace = true
+windows = { workspace = true, features = [
+    "Foundation_Collections",
+    "UI_Core",
+    "UI_Composition",
+    "UI_Composition_Desktop",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Composition",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+] }

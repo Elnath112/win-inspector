@@ -1,0 +1,74 @@
+@media (max-width: 1023px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .section-title {
+    gap: 7px;
+  }
+  .tree-lines {
+    --number-width: 28px;
+  }
+}
+@media (max-width: 800px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .workspace-grid .tree-card {
+    height: max(400px, 60dvh);
+  }
+  .target-library .target-list {
+    max-height: 48dvh;
+  }
+
+  .workspace-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .detail-body {
+    overflow: visible;
+  }
+  .toast {
+    width: max-content;
+    max-width: 90vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 460px) {
+  .brand {
+    height: 16px;
+    aspect-ratio: 1;
+    mask-image: url("../assets/brand/win-inspector.svg?inline");
+  }
+}
+@media (max-width: 740px) {
+  main {
+    padding-inline: 8px;
+  }
+  .workspace-grid {
+    gap: 8px;
+    --panel-padding: var(--space-2);
+  }
+  .properties > div {
+    gap: 8px;
+  }
+  .properties dd {
+    min-width: 0;
+  }
+}

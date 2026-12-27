@@ -1,0 +1,161 @@
+.app-shell {
+  height: 100dvh;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+}
+.app-shell > .app-header {
+  flex-shrink: 0;
+}
+.app-shell > main {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Windows draws its own caption buttons over the right edge. */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: var(--title-height);
+  background: var(--color-bg);
+  border-bottom: none;
+  app-region: drag;
+  user-select: none;
+}
+.app-header button {
+  app-region: no-drag;
+  white-space: nowrap;
+}
+.nav-wrap {
+  height: 100%;
+  width: env(titlebar-area-width, calc(100% - 144px));
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-2);
+}
+.brand {
+  height: 20px;
+  aspect-ratio: 206 / 36;
+  background: linear-gradient(
+    110deg,
+    var(--brand-start),
+    var(--highlight) 38%,
+    var(--brand-end)
+  );
+  mask: url("../assets/brand/win-inspector-title.svg?inline") left center /
+    contain no-repeat;
+}
+.header-actions {
+  display: flex;
+  margin-left: auto;
+  app-region: no-drag;
+}
+.header-actions .icon-button {
+  cursor: default;
+  position: relative;
+  z-index: 1;
+  width: 46px;
+  height: var(--title-height);
+  border-radius: 0;
+  color: var(--color-text);
+}
+.header-actions .icon-button:hover:not(:disabled),
+.header-actions .icon-button[aria-expanded="true"] {
+  background: var(--caption-hover);
+  filter: none;
+}
+.inspector-page:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+[data-tip] {
+  position: relative;
+}
+[data-tip]:hover:not([aria-expanded="true"])::before {
+  content: attr(data-tip);
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: min(320px, 48vw);
+  white-space: normal;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  font: 500 var(--text-caption)/var(--leading) var(--font);
+  animation: show-tip 0.12s 0.38s backwards;
+}
+@keyframes show-tip {
+  from {
+    opacity: 0;
+  }
+}
+.folder-index {
+  display: flex;
+  align-items: flex-end;
+  height: var(--tab-height);
+  flex-shrink: 0;
+  user-select: none;
+}
+.folder-index > button {
+  position: relative;
+  transition:
+    height 160ms ease-in-out,
+    margin-bottom 160ms ease-in-out,
+    background-color 160ms ease-in-out,
+    border-color 160ms ease-in-out,
+    color 160ms ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 23px;
+  padding-inline: 13px 21px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  margin-right: -7px;
+  border-radius: 7px 0 0 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    calc(100% - 11px) 1px,
+    calc(100% - 9px) 4px,
+    100% 100%,
+    0 100%
+  );
+  background: var(--color-tab);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+.folder-index > button .icon {
+  color: var(--color-muted);
+  transition: color 160ms ease-in-out;
+}
+.folder-index > button:active:not(:disabled) {
+  transform: none;
+}
+.folder-index > button[aria-current="page"] {
+  cursor: default;
+  z-index: 1;
+  height: calc(var(--tab-height) + 1px);
+  margin-bottom: -1px;
+  border-color: var(--color-edge);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+.folder-index > button[aria-current="page"] .icon {
+  color: var(--highlight);
+}
+.workspace-grid > .card:first-child {
+  border-top-left-radius: 0;
+}

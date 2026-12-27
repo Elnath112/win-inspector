@@ -1,0 +1,31 @@
+{
+  "name": "win-inspector",
+  "productName": "Win Inspector",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "out/main/main.js",
+  "scripts": {
+    "dev": "electron-vite dev --watch",
+    "test": "npm run typecheck && node --test",
+    "typecheck": "tsc --noEmit -p tsconfig.renderer.json && tsc --noEmit -p tsconfig.electron.json",
+    "build": "npm run typecheck && electron-vite build",
+    "start": "electron-vite preview"
+  },
+  "dependencies": {
+    "@ibm/plex-sans-kr": "^1.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-vite": "^6.0.0",
+    "prettier": "3.10.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
